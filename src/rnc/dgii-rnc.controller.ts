@@ -30,10 +30,10 @@ export class DgiiRncController {
     return this.dgiiRncService.findAll(pageNumber, limitNumber);
   }
 
-  @Get(':id')
+  @Get(':rnc')
   @Version('1')
-  findOne(@Param('id') id: number) {
-    return this.dgiiRncService.findOne(+id);
+  findOne(@Param('rnc') rnc: string) {
+    return this.dgiiRncService.findOne(rnc);
   }
 
   @Post()
@@ -42,22 +42,22 @@ export class DgiiRncController {
     return this.dgiiRncService.create(data);
   }
 
-  @Put(':id')
+  @Put(':rnc')
   @Version('1')
-  update(@Param('id') id: number, @Body() data: UpdatePersonaDto) {
-    return this.dgiiRncService.update(+id, data);
+  update(@Param('rnc') rnc: string, @Body() data: UpdatePersonaDto) {
+    return this.dgiiRncService.update(rnc, data);
   }
 
-  @Patch(':id')
+  @Patch(':rnc')
   @Version('1')
-  patch(@Param('id') id: number, @Body() data: PatchPersonaDto) {
-    return this.dgiiRncService.patch(+id, data);
+  patch(@Param('rnc') rnc: string, @Body() data: PatchPersonaDto) {
+    return this.dgiiRncService.patch(rnc, data);
   }
 
-  @Delete(':id')
+  @Delete(':rnc')
   @Version('1')
-  remove(@Param('id') id: number) {
-    return this.dgiiRncService.remove(+id);
+  remove(@Param('rnc') rnc: string) {
+    return this.dgiiRncService.remove(rnc);
   }
 
   @Post('process')

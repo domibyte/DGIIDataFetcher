@@ -35,10 +35,10 @@ export class DgiiRncService {
     return { data, total, page, limit };
   }
 
-  async findOne(id: number): Promise<Persona> {
-    const persona = await this.personaRepository.findOneBy({ id });
+  async findOne(rnc: string): Promise<Persona> {
+    const persona = await this.personaRepository.findOneBy({ rnc });
     if (!persona)
-      throw new NotFoundException(`Persona con id ${id} no encontrada`);
+      throw new NotFoundException(`Persona con rnc ${rnc} no encontrada`);
     return persona;
   }
 
@@ -47,18 +47,18 @@ export class DgiiRncService {
     return this.personaRepository.save(persona);
   }
 
-  async update(id: number, data: UpdatePersonaDto): Promise<Persona> {
-    await this.personaRepository.update(id, data);
-    return this.findOne(id);
+  async update(rnc: string, data: UpdatePersonaDto): Promise<Persona> {
+    await this.personaRepository.update({rnc}, data);
+    return this.findOne(rnc);
   }
 
-  async patch(id: number, data: PatchPersonaDto): Promise<Persona> {
-    await this.personaRepository.update(id, data);
-    return this.findOne(id);
+  async patch(rnc: string, data: PatchPersonaDto): Promise<Persona> {
+    await this.personaRepository.update({rnc}, data);
+    return this.findOne(rnc);
   }
 
-  async remove(id: number): Promise<void> {
-    await this.personaRepository.delete(id);
+  async remove(rnc: string): Promise<void> {
+    await this.personaRepository.delete({rnc});
   }
 
   async processFromUrl(url: string): Promise<void> {
