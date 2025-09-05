@@ -29,7 +29,15 @@ async function bootstrap() {
     .setTitle('DGIIDataFetcher')
     .setDescription('Scraping service for DGII data extraction')
     .setVersion('1.0')
-    .addBearerAuth()
+    .addBearerAuth({
+      type: 'http',
+      scheme: 'bearer',
+      bearerFormat: 'JWT',
+      name: 'Authorization',
+      description: 'Introduce el token jwt aqui',
+      in: 'header'
+    },
+    'access-token')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);

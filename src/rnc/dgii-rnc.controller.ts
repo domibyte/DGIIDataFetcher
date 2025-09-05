@@ -9,13 +9,19 @@ import {
   Put,
   Delete,
   Param,
-  Version
+  Version,
+  UseGuards
 } from '@nestjs/common';
 import { DgiiRncService } from './dgii-rnc.service';
 import { CreatePersonaDto } from './dto/create-persona.dto';
 import { UpdatePersonaDto } from './dto/update-persona.dto';
 import { PatchPersonaDto } from './dto/patch-persona.dto';
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('RNC')
+@ApiBearerAuth('access-token')
+@UseGuards(JwtAuthGuard)
 @Controller('rnc')
 export class DgiiRncController {
   private readonly logger = new Logger(DgiiRncController.name);

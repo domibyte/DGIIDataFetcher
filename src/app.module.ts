@@ -7,6 +7,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { DgiiScrappingModule } from './rnc/dgii-rnc.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { StatusModule } from './status/status.module';
+import { UsersModule } from './user/user.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { StatusModule } from './status/status.module';
     DgiiNcfModule,
     DgiiScrappingModule,
     StatusModule,
+    UsersModule
   ],
   controllers: [AppController],
   providers: [AppService],
